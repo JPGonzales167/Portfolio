@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="John Patrick Gonzales — Aspiring SEO Specialist & UI/UX Designer based in the Philippines. Creating intuitive experiences optimized for visibility and growth." />
+  <meta name="keywords" content="SEO specialist, UI/UX designer, web developer, portfolio, John Patrick Gonzales, Pampanga" />
+  <meta name="author" content="John Patrick Gonzales" />
+  <meta property="og:title" content="John Patrick Gonzales | SEO Specialist & UI/UX Designer" />
+  <meta property="og:description" content="Designing intuitive experiences. Optimizing for visibility and growth." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/Profile.png" />
+  <title>John Patrick Gonzales | SEO Specialist & UI/UX Designer</title>
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Hero gradient decoration */
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll-hint i { font-size: 1.2rem; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* Marquee / skills strip */
+    .marquee-strip {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-right: 3rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .marquee-dot { color: var(--accent); font-size: 1.2rem; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* CTA Section */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(192,57,43,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cta-inner h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1.25rem;
+    }
+    .cta-inner p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Services */
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-accent);
+    }
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      transition: color var(--transition);
+    }
+    .service-card:hover .service-num { color: var(--accent-muted); }
+    .service-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="John Patrick Gonzales home">
+        <img src="assets/Logo.png" alt="JPG Logo" />
+        <span>JPGonzales</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"    class="nav-link" data-page="index.html">Home</a></li>
+        <li><a href="about.html"    class="nav-link" data-page="about.html">About</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects.html">Projects</a></li>
+        <li><a href="resume.html"   class="nav-link" data-page="resume.html">Resume</a></li>
+        <li><a href="contact.html"  class="nav-link" data-page="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Switch to light mode">
+          <i class="ri-sun-line"></i>
+        </button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" aria-hidden="true">
+    <div class="container">
+      <a href="index.html"    class="nav-link" data-page="index.html">Home</a>
+      <a href="about.html"    class="nav-link" data-page="about.html">About</a>
+      <a href="projects.html" class="nav-link" data-page="projects.html">Projects</a>
+      <a href="resume.html"   class="nav-link" data-page="resume.html">Resume</a>
+      <a href="contact.html"  class="nav-link" data-page="contact.html">Contact</a>
+      <a href="contact.html"  class="btn btn-primary" style="margin-top:0.5rem;width:fit-content;">Hire Me</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" aria-label="Hero section">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Content -->
+          <div class="hero-content">
+            <div class="hero-eyebrow reveal">
+              <i class="ri-map-pin-line"></i>
+              Pampanga, Philippines
+            </div>
+
+            <h1 class="hero-title reveal reveal-delay-1">
+              John Patrick<br />
+              <span class="accent">Gonzales</span>
+            </h1>
+
+            <p class="hero-subtitle reveal reveal-delay-2">
+              <span class="typed-text">SEO Specialist</span><span style="color:var(--accent)">|</span>
+            </p>
+
+            <p class="hero-tagline reveal reveal-delay-3">
+              <strong>Designing intuitive experiences.</strong><br />
+              Optimizing for visibility and growth — where great design meets strategic SEO.
+            </p>
+
+            <div class="hero-ctas reveal reveal-delay-4">
+              <a href="projects.html" class="btn btn-primary">
+                <i class="ri-eye-line"></i> View My Work
+              </a>
+              <a href="contact.html" class="btn btn-outline">
+                <i class="ri-mail-line"></i> Contact Me
+              </a>
+            </div>
+
+            <div class="hero-stats reveal reveal-delay-5">
+              <div class="stat">
+                <div class="stat-num">4<span>+</span></div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">5<span>+</span></div>
+                <div class="stat-label">Certifications</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">2<span>yrs</span></div>
+                <div class="stat-label">Experience</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class="hero-visual reveal">
+            <div class="hero-image-wrap">
+              <div class="hero-image-bg">
+                <img src="assets/Profile.png" alt="John Patrick Gonzales" class="hero-profile-img" />
+              </div>
+
+              <div class="hero-badge hero-badge--tl">
+                <span class="dot"></span>
+                Available for work
+              </div>
+
+              <div class="hero-badge hero-badge--br">
+                <i class="ri-seo-line hero-badge-icon"></i>
+                SEO & UI/UX
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <i class="ri-arrow-down-line"></i>
+      </div>
+    </section>
+
+    <!-- SKILLS MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-inner">
+        <!-- Repeated twice for seamless loop -->
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> On-Page SEO</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Technical SEO</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> UI/UX Design</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> HTML / CSS</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> JavaScript</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Figma</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> WordPress</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Keyword Research</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Video Editing</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Responsive Design</span>
+        <!-- Duplicate -->
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> On-Page SEO</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Technical SEO</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> UI/UX Design</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> HTML / CSS</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> JavaScript</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Figma</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> WordPress</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Keyword Research</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Video Editing</span>
+        <span class="marquee-item"><i class="ri-circle-fill marquee-dot"></i> Responsive Design</span>
+      </div>
+    </div>
+
+    <!-- SERVICES / WHAT I DO -->
+    <section class="section" aria-label="Services">
+      <div class="container">
+        <p class="section-label reveal">What I Do</p>
+        <h2 class="section-title reveal reveal-delay-1">Combining Design &amp; <br /><span style="color:var(--accent)">Search Intelligence</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin-bottom:3rem">
+          I bridge the gap between beautiful interfaces and high-performing search strategies — every pixel and every keyword working together.
+        </p>
+
+        <div class="grid-3">
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-num">01</div>
+            <div class="skill-icon"><i class="ri-search-eye-line"></i></div>
+            <h3 class="service-title">SEO Strategy</h3>
+            <p class="service-desc">On-page optimization, technical SEO audits, keyword research, and content strategy designed to increase organic visibility and drive sustainable traffic growth.</p>
+          </div>
+
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-num">02</div>
+            <div class="skill-icon"><i class="ri-layout-masonry-line"></i></div>
+            <h3 class="service-title">UI/UX Design</h3>
+            <p class="service-desc">User research, wireframing, prototyping, and high-fidelity design that prioritizes usability, accessibility, and conversion-focused user journeys.</p>
+          </div>
+
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-num">03</div>
+            <div class="skill-icon"><i class="ri-code-s-slash-line"></i></div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-desc">Crafting semantic, accessible, and performant HTML/CSS/JavaScript solutions — from landing pages to full-featured WordPress sites optimized for search engines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="section section--alt" id="projects" aria-label="Featured projects">
+      <div class="container">
+        <p class="section-label reveal">Featured Work</p>
+        <div class="flex-between" style="margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+          <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:0">Projects That <span style="color:var(--accent)">Define My Work</span></h2>
+          <a href="projects.html" class="btn btn-outline reveal reveal-delay-2">View All Projects <i class="ri-arrow-right-line"></i></a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Featured: SNBGym -->
+          <article class="project-card project-card--featured reveal">
+            <div class="project-thumb">
+              <img src="assets/SNBGYM.png" alt="SNBGym project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag">SEO</span>
+                <span class="tag">UI/UX Design</span>
+                <span class="tag--neutral tag">Blog</span>
+              </div>
+              <h3 class="project-title">SNBGym — Blog & SEO</h3>
+              <p class="project-desc">Designed and optimized a gym blog website combining SEO keyword research, on-page optimization, and user-friendly layout to improve search visibility and engagement.</p>
+              <div class="project-links">
+                <a href="https://snbgym.com/" target="_blank" class="btn btn-primary btn-sm">View Project <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arcana Forge -->
+          <article class="project-card reveal reveal-delay-1">
+            <div class="project-thumb">
+              <img src="assets/ArcanaForge.png" alt="Arcana Forge project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag--neutral tag">Mobile App</span>
+                <span class="tag--neutral tag">UI/UX Design</span>
+              </div>
+              <h3 class="project-title">Arcana Forge</h3>
+              <p class="project-desc">Geosocial tabletop gaming app connecting players. User-centered flows, onboarding, and matchmaking interface design.</p>
+              <div class="project-links">
+                <a href="https://www.figma.com/proto/qi6TN8atZsLCg7h8z0uQve/Untitled?page-id=0%3A1&node-id=26-765&p=f&viewport=672%2C128%2C0.16&t=QFVQxTvwgtMnXq3F-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=26%3A765" target="_blank" class="btn btn-ghost">View Project <i class="ri-arrow-right-line arrow"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BudgetWise -->
+          <article class="project-card reveal reveal-delay-2">
+            <div class="project-thumb">
+              <img src="assets/budgetwise.png" alt="BudgetWise project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag--neutral tag">Web App</span>
+                <span class="tag--neutral tag">UI/UX Design</span>
+              </div>
+              <h3 class="project-title">BudgetWise</h3>
+              <p class="project-desc">Budget tracker with intuitive dashboard design, data visualization, and accessible expense tracking interface.</p>
+              <div class="project-links">
+                <a href="https://www.figma.com/proto/2MTyMlZvP3132CkRm9EXk5/Untitled?page-id=0%3A1&node-id=1-2&viewport=1006%2C1032%2C0.23&t=JXjMN1IwZDgoheh4-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=6%3A188" target="_blank" class="btn btn-ghost">View Project <i class="ri-arrow-right-line arrow"></i></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section cta-section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <p class="section-label" style="justify-content:center">Let's Work Together</p>
+          <h2>Ready to Grow <span style="color:var(--accent)">Your Visibility?</span></h2>
+          <p>Whether you need a strategic SEO plan, a beautifully designed interface, or both — let's create something that not only looks great but ranks and converts.</p>
+          <div class="cta-btns">
+            <a href="contact.html" class="btn btn-primary">
+              <i class="ri-mail-send-line"></i> Get In Touch
+            </a>
+            <a href="resume.html" class="btn btn-outline">
+              <i class="ri-file-download-line"></i> Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">
+            <img src="assets/Logo.png" alt="JPG Logo" />
+            <span>JPGonzales</span>
+          </a>
+          <p class="footer-tagline">Aspiring SEO Specialist & UI/UX Designer crafting user-centered experiences that rank and convert.</p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/jp-gonzales-2407a83316" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <i class="ri-linkedin-line"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+              <i class="ri-github-line"></i>
+            </a>
+            <a href="mailto:jp.gonzales167@gmail.com" class="social-link" aria-label="Email">
+              <i class="ri-mail-line"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="about.html"    class="footer-link">About</a></li>
+            <li><a href="projects.html" class="footer-link">Projects</a></li>
+            <li><a href="resume.html"   class="footer-link">Resume</a></li>
+            <li><a href="contact.html"  class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Projects</h4>
+          <ul class="footer-links">
+            <li><a href="projects/snbgym.html"       class="footer-link">SNBGym</a></li>
+            <li><a href="projects/arcana-forge.html" class="footer-link">Arcana Forge</a></li>
+            <li><a href="projects/budgetwise.html"   class="footer-link">BudgetWise</a></li>
+            <li><a href="projects/seduire.html"      class="footer-link">SÉDUIRE</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:jp.gonzales167@gmail.com" class="footer-link">jp.gonzales167@gmail.com</a></li>
+            <li><a href="tel:09475529428" class="footer-link">0947 552 9428</a></li>
+            <li class="footer-link" style="cursor:default">Pampanga, Philippines</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 John Patrick Gonzales. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

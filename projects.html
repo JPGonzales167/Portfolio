@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio projects by John Patrick Gonzales — UI/UX design and SEO case studies including Arcana Forge, SÉDUIRE, BudgetWise, and SNBGym." />
+  <meta name="keywords" content="portfolio projects, UI/UX case study, SEO case study, John Patrick Gonzales" />
+  <title>Projects | John Patrick Gonzales</title>
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-muted);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .projects-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .projects-full-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-card-large {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card-large:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-accent);
+    }
+    .project-card-large .project-thumb {
+      aspect-ratio: 16/9;
+    }
+    .project-card-large .project-body {
+      padding: 2rem;
+    }
+
+    .project-role {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 768px) {
+      .featured-inner { grid-template-columns: 1fr; }
+      .featured-card { grid-column: span 1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/Logo.png" alt="JPG Logo" />
+        <span>JPGonzales</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"    class="nav-link" data-page="index.html">Home</a></li>
+        <li><a href="about.html"    class="nav-link" data-page="about.html">About</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects.html">Projects</a></li>
+        <li><a href="resume.html"   class="nav-link" data-page="resume.html">Resume</a></li>
+        <li><a href="contact.html"  class="nav-link" data-page="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Switch to light mode"><i class="ri-sun-line"></i></button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav">
+    <div class="container">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="about.html"    class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="resume.html"   class="nav-link">Resume</a>
+      <a href="contact.html"  class="nav-link">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header section--alt">
+      <div class="container page-header-content">
+        <p class="section-label reveal">My Work</p>
+        <h1 class="section-title reveal reveal-delay-1">Selected <span style="color:var(--accent)">Projects</span></h1>
+        <p class="section-subtitle reveal reveal-delay-2">A curated collection of UI/UX design work and SEO case studies — each project a story of how design and search strategy intersect.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS GRID -->
+    <section class="section">
+      <div class="container">
+
+        <div class="filter-bar reveal">
+          <button class="filter-btn active">All Projects</button>
+          <button class="filter-btn">UI/UX Design</button>
+          <button class="filter-btn">SEO Strategy</button>
+          <button class="filter-btn">Mobile App</button>
+          <button class="filter-btn">Web Design</button>
+        </div>
+
+        <div class="projects-full-grid">
+
+          <!-- SNBGym — Featured A -->
+          <article class="project-card-large featured-card reveal reveal-delay-1" style="grid-column:span 2">
+            <div class="featured-inner">
+              <div class="project-thumb" style="aspect-ratio:auto;min-height:320px;">
+                <img src="assets/SNBGYM.png" alt="SNBGym project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              </div>
+              <div class="project-body" style="display:flex;flex-direction:column;justify-content:center;padding:3rem;">
+                <div class="project-tags" style="margin-bottom:1rem">
+                  <span class="tag">SEO Strategy</span>
+                  <span class="tag">UI/UX Design</span>
+                  <span class="tag--neutral tag">Blog</span>
+                </div>
+                <div class="project-role">UI/UX Designer &amp; SEO Analyst</div>
+                <h2 class="project-title" style="font-size:1.8rem;margin-bottom:1rem">SNBGym</h2>
+                <p class="project-desc" style="margin-bottom:1.5rem">A gym blog website designed with user-friendly layout and powered by a comprehensive SEO strategy. Includes on-page optimization, keyword research, and content structure aligned with search intent for measurable growth in organic visibility.</p>
+                <div class="project-links">
+                  <a href="https://snbgym.com/" target="_blank" class="btn btn-primary">Visit Example <i class="ri-arrow-right-line"></i></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arcana Forge -->
+          <article class="project-card-large reveal reveal-delay-1">
+            <div class="project-thumb">
+              <img src="assets/ArcanaForge.png" alt="Arcana Forge project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag--neutral tag">Mobile App</span>
+                <span class="tag--neutral tag">UI/UX Design</span>
+              </div>
+              <div class="project-role">UI/UX Designer</div>
+              <h2 class="project-title">Arcana Forge</h2>
+              <p class="project-desc">Geosocial tabletop gaming app connecting players with intuitive onboarding, community interaction design, and a seamless matchmaking interface.</p>
+              <div class="project-links">
+                <a href="https://www.figma.com/proto/qi6TN8atZsLCg7h8z0uQve/Untitled?page-id=0%3A1&node-id=26-765&p=f&viewport=672%2C128%2C0.16&t=QFVQxTvwgtMnXq3F-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=26%3A765" target="_blank" class="btn btn-primary">Visit Example <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SÉDUIRE -->
+          <article class="project-card-large reveal reveal-delay-2">
+            <div class="project-thumb">
+              <img src="assets/Seduire.png" alt="SÉDUIRE project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag--neutral tag">E-Commerce</span>
+                <span class="tag--neutral tag">UI/UX Design</span>
+              </div>
+              <div class="project-role">UI/UX Designer</div>
+              <h2 class="project-title">SÉDUIRE</h2>
+              <p class="project-desc">Luxury perfume e-commerce website with refined branding layout, immersive product presentation, and a smooth, conversion-focused checkout experience.</p>
+              <div class="project-links">
+                <a href="https://www.figma.com/proto/5ZStcp3yKXOlPxFZqX4c1W/Website-Mockup?page-id=0%3A1&node-id=428-2032&p=f&viewport=490%2C235%2C0.07&t=Wl9eijniAwZSJhW5-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=5%3A607v" target="_blank" class="btn btn-primary">Visit Example <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BudgetWise -->
+          <article class="project-card-large reveal reveal-delay-3">
+            <div class="project-thumb">
+              <img src="assets/budgetwise.png" alt="BudgetWise project thumbnail" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="tag--neutral tag">Web App</span>
+                <span class="tag--neutral tag">UI/UX Design</span>
+              </div>
+              <div class="project-role">UI/UX Designer</div>
+              <h2 class="project-title">BudgetWise</h2>
+              <p class="project-desc">Budget tracking web app with intuitive dashboard, accessible data visualization, and a clear user flow that makes expense management effortless.</p>
+              <div class="project-links">
+                <a href="https://www.figma.com/proto/2MTyMlZvP3132CkRm9EXk5/Untitled?page-id=0%3A1&node-id=1-2&viewport=1006%2C1032%2C0.23&t=JXjMN1IwZDgoheh4-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=6%3A188" target="_blank" class="btn btn-primary">Visit Example <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--alt">
+      <div class="container" style="text-align:center">
+        <p class="reveal section-label" style="justify-content:center">Got a project?</p>
+        <h2 class="section-title reveal reveal-delay-1">Let's Build Something <span style="color:var(--accent)">Together</span></h2>
+        <p class="reveal reveal-delay-2" style="color:var(--text-secondary);max-width:500px;margin:0 auto 2.5rem;font-size:1.05rem;line-height:1.8">Whether you need a UI overhaul, a new SEO strategy, or a design that ranks — I'd love to collaborate.</p>
+        <div class="reveal reveal-delay-3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <a href="contact.html" class="btn btn-primary"><i class="ri-mail-send-line"></i> Start a Conversation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">
+            <img src="assets/Logo.png" alt="JPG Logo" />
+            <span>JPGonzales</span>
+          </a>
+          <p class="footer-tagline">Aspiring SEO Specialist & UI/UX Designer crafting user-centered experiences that rank and convert.</p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/jp-gonzales-2407a83316" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="ri-linkedin-line"></i></a>
+            <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener"><i class="ri-github-line"></i></a>
+            <a href="mailto:jp.gonzales167@gmail.com" class="social-link" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="about.html"    class="footer-link">About</a></li>
+            <li><a href="projects.html" class="footer-link">Projects</a></li>
+            <li><a href="resume.html"   class="footer-link">Resume</a></li>
+            <li><a href="contact.html"  class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Projects</h4>
+          <ul class="footer-links">
+            <li><a href="projects/snbgym.html"       class="footer-link">SNBGym</a></li>
+            <li><a href="projects/arcana-forge.html" class="footer-link">Arcana Forge</a></li>
+            <li><a href="projects/budgetwise.html"   class="footer-link">BudgetWise</a></li>
+            <li><a href="projects/seduire.html"      class="footer-link">SÉDUIRE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:jp.gonzales167@gmail.com" class="footer-link">jp.gonzales167@gmail.com</a></li>
+            <li><a href="tel:09475529428" class="footer-link">0947 552 9428</a></li>
+            <li class="footer-link" style="cursor:default">Pampanga, Philippines</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 John Patrick Gonzales. All rights reserved.</span>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+  <script src="js/main.js"></script>
+  <script>
+    // Filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

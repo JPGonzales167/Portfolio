@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Resume of John Patrick Gonzales — SEO Specialist and UI/UX Designer. View experience, skills, education, and certifications." />
+  <meta name="keywords" content="resume, CV, John Patrick Gonzales, SEO specialist, UI/UX designer" />
+  <title>Resume | John Patrick Gonzales</title>
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .resume-layout {
+      display: grid;
+      grid-template-columns: 1fr 2.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .resume-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
+    }
+    .resume-sidebar-inner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .resume-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--border-accent);
+      margin-bottom: 1.25rem;
+    }
+    .resume-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .resume-role {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .resume-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+    .resume-contact-item i { color: var(--accent); width: 16px; flex-shrink: 0; }
+    .resume-contact-item a:hover { color: var(--accent); }
+    .sidebar-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+    .sidebar-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .skill-pill {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin: 0.25rem 0.25rem 0 0;
+    }
+
+    @media (max-width: 900px) {
+      .resume-layout { grid-template-columns: 1fr; }
+      .resume-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/Logo.png" alt="JPG Logo" />
+        <span>JPGonzales</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"    class="nav-link" data-page="index.html">Home</a></li>
+        <li><a href="about.html"    class="nav-link" data-page="about.html">About</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects.html">Projects</a></li>
+        <li><a href="resume.html"   class="nav-link" data-page="resume.html">Resume</a></li>
+        <li><a href="contact.html"  class="nav-link" data-page="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Switch to light mode"><i class="ri-sun-line"></i></button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav">
+    <div class="container">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="about.html"    class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="resume.html"   class="nav-link">Resume</a>
+      <a href="contact.html"  class="nav-link">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header section--alt">
+      <div class="container page-header-content">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem">
+          <div>
+            <p class="section-label reveal">Credentials</p>
+            <h1 class="section-title reveal reveal-delay-1" style="margin-bottom:0">My <span style="color:var(--accent)">Resume</span></h1>
+          </div>
+          <a href="assets/John_Patrick_Gonzales_Resume.pdf" download class="btn btn-primary reveal reveal-delay-2">
+            <i class="ri-file-download-line"></i> Download PDF Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME BODY -->
+    <section class="section">
+      <div class="container">
+        <div class="resume-layout">
+
+          <!-- Sidebar -->
+          <aside class="resume-sidebar reveal">
+            <div class="resume-sidebar-inner">
+              <img src="assets/Profile.png" alt="John Patrick Gonzales" class="resume-avatar" />
+              <div class="resume-name">John Patrick Gonzales</div>
+              <div class="resume-role">SEO Specialist · UI/UX Designer</div>
+
+              <div class="resume-contact-item"><i class="ri-mail-line"></i><a href="mailto:jp.gonzales167@gmail.com">jp.gonzales167@gmail.com</a></div>
+              <div class="resume-contact-item"><i class="ri-phone-line"></i><a href="tel:09475529428">0947 552 9428</a></div>
+              <div class="resume-contact-item"><i class="ri-linkedin-line"></i><a href="https://www.linkedin.com/in/jp-gonzales-2407a83316" target="_blank" rel="noopener">LinkedIn</a></div>
+              <div class="resume-contact-item"><i class="ri-map-pin-line"></i>Pampanga, Philippines</div>
+
+              <div class="sidebar-divider"></div>
+              <div class="sidebar-heading">Technical Skills</div>
+              <span class="skill-pill">HTML / CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Figma</span>
+              <span class="skill-pill">UI/UX Design</span>
+              <span class="skill-pill">On-Page SEO</span>
+              <span class="skill-pill">Technical SEO</span>
+              <span class="skill-pill">WordPress</span>
+              <span class="skill-pill">Video Editing</span>
+              <span class="skill-pill">Responsive Design</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-pill">DaVinci Resolve</span>
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Prompt Engineer</span>
+
+              <div class="sidebar-divider"></div>
+              <div class="sidebar-heading">Soft Skills</div>
+              <span class="skill-pill">Team Collaboration</span>
+              <span class="skill-pill">Critical Thinking</span>
+              <span class="skill-pill">Time Management</span>
+              <span class="skill-pill">Adaptability</span>
+              <span class="skill-pill">Attention to Detail</span>
+              <span class="skill-pill">Visual Creativity</span>
+              <span class="skill-pill">Emotional Intelligence</span>
+              
+
+              <div class="sidebar-divider"></div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem">
+                <a href="assets/John_Patrick_Gonzales_Resume.pdf" download class="btn btn-primary" style="justify-content:center">
+                  <i class="ri-download-line"></i> Download Resume
+                </a>
+                <a href="contact.html" class="btn btn-outline" style="justify-content:center">
+                  <i class="ri-mail-line"></i> Hire Me
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="reveal reveal-delay-1">
+
+            <!-- Profile Summary -->
+            <div class="resume-section">
+              <div class="resume-section-title">Profile</div>
+              <p style="color:var(--text-secondary);line-height:1.85;font-size:0.95rem">
+                Aspiring SEO specialist focused on improving search visibility and driving organic growth through data-driven strategies. Skilled in content optimization and site structure, with a passion for creating search-friendly, user-centered web experiences. Seeking an opportunity to contribute SEO solutions while expanding my technical expertise in a collaborative team environment.
+              </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="resume-section">
+              <div class="resume-section-title">Work Experience</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">Video Editor / Videographer</div>
+                      <div class="timeline-subtitle">Vowels Studio</div>
+                    </div>
+                    <span class="timeline-date">Aug 2025 – Nov 2025</span>
+                  </div>
+                  <p class="timeline-desc">
+                    Produced and edited video content, managing filming, post-production, and platform formatting to improve engagement and discoverability. Applied SEO-aware practices and audience-focused design, strengthening skills in visual storytelling and performance optimization. Collaborated with creative teams to ensure content aligned with platform algorithms and audience search behaviors.
+                  </p>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">Assistant Production Head</div>
+                      <div class="timeline-subtitle">HAU APL.DE.AP Music Studio</div>
+                    </div>
+                    <span class="timeline-date">2025 – 2026</span>
+                  </div>
+                  <p class="timeline-desc">
+                    Assisted studio operations and production scheduling, supported recording sessions, and coordinated with creative and technical teams to maintain efficient workflows. Strengthened teamwork, problem-solving, and time-management skills in a fast-paced creative environment. Played a key role in organizing student-run productions and live events.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div class="resume-section">
+              <div class="resume-section-title">Education</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">Bachelor of Science in Information Technology</div>
+                      <div class="timeline-subtitle">Holy Angel University — Web Development Track</div>
+                    </div>
+                    <span class="timeline-date">2023 – Current</span>
+                  </div>
+                  <p class="timeline-desc">
+                    Pursuing a degree in Information Technology with a specialization in Web Development. Coursework covers front-end development, UI/UX design principles, web optimization, and digital marketing strategies. Actively applying academic knowledge through hands-on projects in design and SEO.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="resume-section">
+              <div class="resume-section-title">Key Projects</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">SNBGYM — Blog &amp; SEO Strategy</div>
+                      <div class="timeline-subtitle">UI/UX Designer &amp; SEO Analyst</div>
+                    </div>
+                    <span class="timeline-date">Feb 2026</span>
+                  </div>
+                  <p class="timeline-desc">Designed a gym blog website with SEO-optimized content structure, keyword strategy, and on-page optimization. Focused on improving search visibility and organic traffic through technical SEO and content alignment with user search intent.</p>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">Arcana Forge — Geosocial Tabletop App</div>
+                      <div class="timeline-subtitle">UI/UX Designer</div>
+                    </div>
+                    <span class="timeline-date">Jan 2026</span>
+                  </div>
+                  <p class="timeline-desc">Designed the UI/UX for a geosocial tabletop gaming app. Created user-centered layouts, onboarding flows, interactive community features, and an intuitive matchmaking interface using Figma.</p>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">BudgetWise — Budget Tracker</div>
+                      <div class="timeline-subtitle">UI/UX Designer</div>
+                    </div>
+                    <span class="timeline-date">Jan 2026</span>
+                  </div>
+                  <p class="timeline-desc">Designed intuitive dashboards and user flows for expense tracking, focusing on clarity, accessibility, and user-friendly data visualization. Conducted usability testing and iterated based on feedback.</p>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-title">SÉDUIRE — Luxury Perfume E-commerce</div>
+                      <div class="timeline-subtitle">UI/UX Designer</div>
+                    </div>
+                    <span class="timeline-date">2024</span>
+                  </div>
+                  <p class="timeline-desc">Designed a luxury e-commerce website for a perfume brand, focusing on premium product presentation, immersive visual storytelling, and a conversion-optimized checkout flow.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="resume-section">
+              <div class="resume-section-title">Certifications</div>
+              <div class="cert-list">
+                <div class="cert-item">
+                  <div class="cert-icon">🏆</div>
+                  <div>
+                    <div class="cert-name">Responsive Web Design</div>
+                    <div class="cert-org">FreeCodeCamp</div>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <div class="cert-icon">📊</div>
+                  <div>
+                    <div class="cert-name">Digital Advertising</div>
+                    <div class="cert-org">HubSpot Academy</div>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <div class="cert-icon">✍️</div>
+                  <div>
+                    <div class="cert-name">Content Marketing</div>
+                    <div class="cert-org">HubSpot Academy</div>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <div class="cert-icon">🔍</div>
+                  <div>
+                    <div class="cert-name">SEO Certified</div>
+                    <div class="cert-org">HubSpot Academy</div>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <div class="cert-icon">🖥️</div>
+                  <div>
+                    <div class="cert-name">Website UI/UX Designing</div>
+                    <div class="cert-org">Simplilearn</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">
+            <img src="assets/Logo.png" alt="JPG Logo" />
+            <span>JPGonzales</span>
+          </a>
+          <p class="footer-tagline">Aspiring SEO Specialist & UI/UX Designer crafting user-centered experiences that rank and convert.</p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/jp-gonzales-2407a83316" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="ri-linkedin-line"></i></a>
+            <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener"><i class="ri-github-line"></i></a>
+            <a href="mailto:jp.gonzales167@gmail.com" class="social-link" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"    class="footer-link">Home</a></li>
+            <li><a href="about.html"    class="footer-link">About</a></li>
+            <li><a href="projects.html" class="footer-link">Projects</a></li>
+            <li><a href="resume.html"   class="footer-link">Resume</a></li>
+            <li><a href="contact.html"  class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Projects</h4>
+          <ul class="footer-links">
+            <li><a href="projects/snbgym.html"       class="footer-link">SNBGYM</a></li>
+            <li><a href="projects/arcana-forge.html" class="footer-link">Arcana Forge</a></li>
+            <li><a href="projects/budgetwise.html"   class="footer-link">BudgetWise</a></li>
+            <li><a href="projects/seduire.html"      class="footer-link">SÉDUIRE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:jp.gonzales167@gmail.com" class="footer-link">jp.gonzales167@gmail.com</a></li>
+            <li><a href="tel:09475529428" class="footer-link">0947 552 9428</a></li>
+            <li class="footer-link" style="cursor:default">Pampanga, Philippines</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 John Patrick Gonzales. All rights reserved.</span>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+  <script src="js/main.js"></script>
+</body>
+</html>
