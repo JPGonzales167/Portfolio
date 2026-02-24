@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -131,17 +133,17 @@
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="first-name">First Name <span style="color:var(--accent)">*</span></label>
-                  <input type="text" id="first-name" name="first-name" class="form-input" placeholder="John" required />
+                  <input type="text" id="first-name" name="first_name" class="form-input" placeholder="John" required />
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="last-name">Last Name <span style="color:var(--accent)">*</span></label>
-                  <input type="text" id="last-name" name="last-name" class="form-input" placeholder="Doe" required />
+                  <input type="text" id="last-name" name="last_name" class="form-input" placeholder="Doe" required />
                 </div>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="email">Email Address <span style="color:var(--accent)">*</span></label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required />
+                <input type="email" id="email" name="from_email" class="form-input" placeholder="your@email.com" required />
               </div>
 
               <div class="form-group">
@@ -166,13 +168,11 @@
                 <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem;">
-                <i class="ri-send-plane-line"></i> Send Message
+              <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;justify-content:center;padding:1rem;">
+                <i class="ri-send-plane-line"></i> <span id="submit-text">Send Message</span>
               </button>
 
-              <p style="font-size:0.78rem;color:var(--text-muted);margin-top:1rem;text-align:center">
-                I typically respond within 24–48 hours.
-              </p>
+              <div id="form-status" style="display:none;margin-top:1rem;padding:0.9rem 1.1rem;border-radius:var(--radius-sm);font-size:0.88rem;font-weight:600;text-align:center"></div>
             </form>
           </div>
 
@@ -234,5 +234,89 @@
 
   <button class="back-to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
   <script src="js/main.js"></script>
-</body>
+  <script>
+    /*
+     * ─── EMAILJS SETUP INSTRUCTIONS ──────────────────────────────────────────
+     * 1. Go to https://www.emailjs.com and sign up (free)
+     * 2. Add a new Email Service → connect your Gmail (jp.gonzales167@gmail.com)
+     *    → copy the Service ID below
+     * 3. Create an Email Template with these variables:
+     *      Subject:  New Portfolio Inquiry: {{subject}}
+     *      Body:
+     *        Name:    {{first_name}} {{last_name}}
+     *        Email:   {{from_email}}
+     *        Service: {{service}}
+     *        Message: {{message}}
+     *    Set "To Email" to jp.gonzales167@gmail.com → copy the Template ID below
+     * 4. Go to Account → copy your Public Key below
+     * ─────────────────────────────────────────────────────────────────────────
+     */
+    const EMAILJS_PUBLIC_KEY  = 'YEQs8dRb-duyoJP_R';
+    const EMAILJS_SERVICE_ID  = 'service_8i2av33';
+    const EMAILJS_TEMPLATE_ID = 'template_8vkxfl6';
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const btn        = document.getElementById('submit-btn');
+      const btnText    = document.getElementById('submit-text');
+      const statusBox  = document.getElementById('form-status');
+
+      // Validate required fields
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = 'var(--accent)';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+      if (!valid) {
+        showStatus('Please fill in all required fields.', false);
+        return;
+      }
+
+      // Loading state
+      btn.disabled = true;
+      btnText.textContent = 'Sending...';
+      btn.querySelector('i').className = 'ri-loader-4-line';
+      statusBox.style.display = 'none';
+
+      emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, this)
+        .then(() => {
+          btnText.textContent = 'Message Sent!';
+          btn.querySelector('i').className = 'ri-check-line';
+          btn.style.background = '#22c55e';
+          showStatus('\u2713 Your message was sent! I\'ll get back to you within 24\u201348 hours.', true);
+          this.reset();
+          setTimeout(() => {
+            btn.disabled = false;
+            btnText.textContent = 'Send Message';
+            btn.querySelector('i').className = 'ri-send-plane-line';
+            btn.style.background = '';
+          }, 4000);
+        })
+        .catch((err) => {
+          console.error('EmailJS error:', err);
+          btnText.textContent = 'Send Message';
+          btn.querySelector('i').className = 'ri-send-plane-line';
+          btn.disabled = false;
+          showStatus('\u2717 Something went wrong. Please email me directly at jp.gonzales167@gmail.com', false);
+        });
+    });
+
+    function showStatus(msg, success) {
+      const box = document.getElementById('form-status');
+      box.textContent = msg;
+      box.style.display = 'block';
+      box.style.background  = success ? 'rgba(34,197,94,0.12)'  : 'rgba(192,57,43,0.12)';
+      box.style.border      = success ? '1px solid rgba(34,197,94,0.3)' : '1px solid var(--border-accent)';
+      box.style.color       = success ? '#22c55e' : 'var(--accent)';
+    }
+    
+  </script>
 </html>

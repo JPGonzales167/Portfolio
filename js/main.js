@@ -114,26 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ─── CONTACT FORM ───────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.querySelector('#contact-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="ri-check-line"></i> Message Sent!';
-    btn.disabled = true;
-    btn.style.background = '#22c55e';
-    setTimeout(() => {
-      btn.innerHTML = originalText;
-      btn.disabled = false;
-      btn.style.background = '';
-      form.reset();
-    }, 3500);
-  });
-});
-
 // ─── TYPED EFFECT (Hero) ────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   const typedEl = document.querySelector('.typed-text');
